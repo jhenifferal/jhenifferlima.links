@@ -2,11 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"/>
+<script>document.documentElement.className+=' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="color-scheme" content="light"/>
 <title>Cupom Guava JHENILIMA, Vizzela JHENIFFER# e MUP JHEN · Jheniffer Lima</title>
 <meta name="description" content="Cupons de desconto da Jheniffer Lima: Guava Skincare JHENILIMA, Vizzela JHENIFFER# e MUP Makeup JHEN. Toque no cupom e ele é copiado. Influenciadora da Grande Florianópolis, SC."/>
 
+<link rel="canonical" href="https://jhenifferlimalinks.vercel.app/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Jheniffer Lima · Links"/>
 <meta property="og:description" content="Influenciadora &amp; UGC Creator · Skincare, maquiagem e lifestyle · Grande Florianópolis, SC"/>
@@ -226,6 +228,33 @@ a{color:inherit;text-decoration:none;}
 .cupons-info h3{font-size:.74rem;font-weight:700;color:var(--ink);margin-top:.7rem;}
 .cupons-info p{font-size:.74rem;line-height:1.55;color:var(--ink-soft);margin-top:.15rem;}
 .cupons-info strong{color:var(--pink);letter-spacing:.04em;}
+/* duas divisões lado a lado: cupons e redes */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.tile{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;
+  padding:.9rem .9rem .85rem;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease;
+  animation:up .6s cubic-bezier(.22,1,.36,1) both;animation-delay:.16s;}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:rgba(242,92,162,.35);}
+.tile:focus-visible{outline:2px solid var(--pink);outline-offset:2px;}
+.tile-ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--soft-pink);color:var(--pink);margin-bottom:.35rem;transition:.16s ease;}
+.tile-ic svg{width:18px;height:18px;}
+.tile-label{font-size:.86rem;font-weight:600;line-height:1.2;}
+.tile-sub{font-size:.64rem;line-height:1.35;color:var(--ink-soft);}
+.tile[aria-selected="true"]{background:linear-gradient(150deg,var(--pink),var(--green));border-color:transparent;color:#fff;
+  box-shadow:0 22px 50px -24px rgba(242,92,162,.6);}
+.tile[aria-selected="true"] .tile-ic{background:rgba(255,255,255,.22);color:#fff;}
+.tile[aria-selected="true"] .tile-sub{color:rgba(255,255,255,.85);}
+.js .painel{display:none;}
+.js .painel.on{display:block;animation:up .45s cubic-bezier(.22,1,.36,1) both;}
+.painel{margin-top:14px;}
+.painel .links{gap:10px;}
+.cupons-info summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;}
+.cupons-info summary::-webkit-details-marker{display:none;}
+.cupons-info summary::after{content:'›';font-family:'Fraunces',serif;color:var(--green);transform:rotate(90deg);transition:transform .16s;}
+.cupons-info[open] summary::after{transform:rotate(-90deg);}
+.cupons-info summary h2{margin-bottom:0;font-size:.92rem;}
+.cupons-info[open] summary{margin-bottom:.2rem;}
 </style>
 </head>
 <body>
@@ -272,8 +301,20 @@ a{color:inherit;text-decoration:none;}
 
     </nav>
 
-    <span class="sec-label" data-t="sec2">Parcerias &amp; cupons</span>
+    <div class="tiles" role="tablist" aria-label="Cupons e redes">
+      <button type="button" class="tile" id="tabCupons" role="tab" aria-selected="false" aria-controls="cupons" data-panel="cupons">
+        <span aria-hidden="true" class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2V6.5a1.5 1.5 0 0 1 1.5-1.5h14a1.5 1.5 0 0 1 1.5 1.5v1.7a2.6 2.6 0 0 0 0 5.2v1.7a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5v-1.7a2.6 2.6 0 0 0 0-5.2z" transform="translate(0 1.2)"/><path d="M9.5 9.6l5 5.2M9.7 14.6h.01M14.3 9.8h.01" transform="translate(0 .6)"/></svg></span>
+        <span class="tile-label" data-t="tcup">Cupons</span>
+        <span class="tile-sub" data-t="tcupsub">Os produtos que você vê por aqui, mas com um presente para você</span>
+      </button>
+      <button type="button" class="tile" id="tabRedes" role="tab" aria-selected="false" aria-controls="redes" data-panel="redes">
+        <span aria-hidden="true" class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.6-4.5-7.6-10a4.3 4.3 0 0 1 7.6-2.8 4.3 4.3 0 0 1 7.6 2.8c0 5.5-7.6 10-7.6 10z"/></svg></span>
+        <span class="tile-label" data-t="tredes">Minhas redes</span>
+        <span class="tile-sub" data-t="tredessub">Outros lugares onde você pode me acompanhar</span>
+      </button>
+    </div>
 
+    <section class="painel" id="cupons" role="tabpanel" aria-labelledby="tabCupons">
     <nav class="links guava">
 
       <a href="https://guavaskin.com/discount/JHENILIMA?redirect=%2Fpages%2Foutlet-das-influs%3Ffreegifts_code%3Dinflus%26utm_source%3DIG%26utm_medium%3Dorganico%26utm_campaign%3Dinbazz%26utm_content%3Djhenifferlimaa" target="_blank" rel="noopener sponsored" class="link-btn btn-guava" onclick="trackClick('Guava Skincare');copyCoupon('JHENILIMA')">
@@ -308,8 +349,8 @@ a{color:inherit;text-decoration:none;}
       </a>
     </nav>
 
-    <section class="cupons-info" aria-labelledby="cuponsTitulo">
-      <h2 id="cuponsTitulo">Como usar meus cupons</h2>
+    <details class="cupons-info">
+      <summary><h2>Como usar cada cupom</h2></summary>
 
       <h3>Cupom Guava Skincare</h3>
       <p>Use o cupom <strong>JHENILIMA</strong> no carrinho da Guava Skincare e ganhe <span id="gvPct">20% de desconto na Black, até 30/11</span>. O cupom não vale pra kits.</p>
@@ -319,10 +360,10 @@ a{color:inherit;text-decoration:none;}
 
       <h3>Cupom MUP Makeup</h3>
       <p>Use o cupom <strong>JHEN</strong> no carrinho da MUP Makeup e ganhe 15% de desconto.</p>
+    </details>
     </section>
 
-    <span class="sec-label" data-t="sec3">Onde me encontrar</span>
-
+    <section class="painel" id="redes" role="tabpanel" aria-labelledby="tabRedes">
     <nav class="links">
 
       <a href="https://www.instagram.com/jhenifferlimaa" target="_blank" rel="noopener" class="link-btn" onclick="trackClick('Instagram')">
@@ -363,6 +404,7 @@ a{color:inherit;text-decoration:none;}
 
 
     </nav>
+    </section>
 
     <div class="foot">
       <p data-t="motto">A vida boa cabe na vida real 🌟</p>
@@ -396,10 +438,10 @@ function copyCoupon(code){
 var T={
   en:{eyebrow:'🌟 Influencer <b>&amp;</b> UGC Creator',tagline:'Self-care fits into the routine 💖 makeup, skincare and tips from <b>your new influencer and friend</b>',
       sec1:'Your next content creator',kit:'Media Kit / Portfolio',kitsub:'Come see my work',talk:'Shall we talk?',sec2:'Partnerships &amp; coupons',
-      amb:'Official ambassador',gvoff:'20% off for Black Friday',tap:'tap and the coupon is copied',sec3:'Where to find me',mupsub:'Makeup',motto:'The good life fits into real life 🌟',copied:'Coupon {c} copied 💖'},
+      amb:'Official ambassador',gvoff:'20% off for Black Friday',tap:'tap and the coupon is copied',sec3:'Where to find me',tcup:'Coupons',tcupsub:'The products you see around here, with a little gift for you',tredes:'My socials',tredessub:'Other places where you can follow me',mupsub:'Makeup',motto:'The good life fits into real life 🌟',copied:'Coupon {c} copied 💖'},
   es:{eyebrow:'🌟 Influencer <b>&amp;</b> UGC Creator',tagline:'El autocuidado cabe en la rutina 💖 maquillaje, skincare y consejos de <b>tu nueva influ y amiga</b>',
       sec1:'Tu próxima creadora de contenido',kit:'Media Kit / Portafolio',kitsub:'Ven a conocer mi trabajo',talk:'¿Hablamos?',sec2:'Colaboraciones y cupones',
-      amb:'Embajadora oficial',gvoff:'20% off en Black Friday',tap:'toca y el cupón se copia',sec3:'Dónde encontrarme',mupsub:'Maquillaje',motto:'La buena vida cabe en la vida real 🌟',copied:'Cupón {c} copiado 💖'}
+      amb:'Embajadora oficial',gvoff:'20% off en Black Friday',tap:'toca y el cupón se copia',sec3:'Dónde encontrarme',tcup:'Cupones',tcupsub:'Los productos que ves por aquí, con un regalito para ti',tredes:'Mis redes',tredessub:'Otros lugares donde puedes seguirme',mupsub:'Maquillaje',motto:'La buena vida cabe en la vida real 🌟',copied:'Cupón {c} copiado 💖'}
 };
 var LANG='pt';
 (function(){
@@ -418,6 +460,32 @@ var LANG='pt';
   if(!saved){ var n=(navigator.language||'pt').toLowerCase(); saved=n.indexOf('es')===0?'es':(n.indexOf('pt')===0?'pt':'en'); }
   document.querySelectorAll('.langsw button').forEach(function(b){ b.addEventListener('click',function(){ apply(b.getAttribute('data-lang')); }); });
   apply(saved);
+})();
+</script>
+<script>
+/* abas: Cupons e Minhas redes. Link direto: #cupons ou #redes */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tile'));
+  function abrir(id,rolar){
+    tabs.forEach(function(t){
+      var p=document.getElementById(t.getAttribute('data-panel'));
+      var on=t.getAttribute('data-panel')===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      if(p) p.classList.toggle('on',on);
+    });
+    try{ history.replaceState(null,'',id?'#'+id:location.pathname+location.search); }catch(e){}
+    if(id&&rolar){ var p=document.getElementById(id); if(p) setTimeout(function(){ p.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var id=t.getAttribute('data-panel');
+      var aberto=t.getAttribute('aria-selected')==='true';
+      if(typeof trackClick==='function') trackClick('Aba '+id);
+      abrir(aberto?null:id,!aberto);
+    });
+  });
+  var h=(location.hash||'').replace('#','');
+  if(h==='cupons'||h==='redes') abrir(h,false);
 })();
 </script>
 </body>
